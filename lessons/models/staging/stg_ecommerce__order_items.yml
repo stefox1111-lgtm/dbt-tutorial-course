@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_ecommerce__order_items
+    description: ""
+    columns:
+      - name: order_item_id
+        description: ""
+        tests:
+            - unique
+            - not_null
+
+      - name: order_id
+        description: ""
+        tests:
+            - not_null
+            - relationships:
+                to: ref('stg_ecommerce__orders')
+                field: order_id
+
+      - name: user_id
+        description: ""
+
+      - name: product_id
+        description: ""
+
+      - name: sale_price
+        description: ""
