@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: campaign_names
+    description: ""
+    columns:
+      - name: campaign_code
+        description: ""
+        tests:
+            - not_null
+            - unique
+
+      - name: campaign_name
+        description: ""
