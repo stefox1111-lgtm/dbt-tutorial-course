@@ -2,34 +2,48 @@ version: 2
 
 models:
   - name: stg_ecommerce__products
-    description: ""
+    description: "One row per product. Cleaned copy of the thelook_ecommerce products table."
     columns:
       - name: product_id
-        description: ""
+        description: "Unique ID for each product. Renamed from id in the source table."
         tests:
-            - unique
-            - not_null
+          - unique
+          - not_null
+          - primary_key:
+              name: "New test self variable"
+              severity: error
 
       - name: cost
-        description: ""
-
-      - name: category
-        description: ""
-
-      - name: name
-        description: ""
-
-      - name: brand
-        description: ""
+        description: "How much the product costs the business."
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              name: min_check
+              min_value: 0
 
       - name: retail_price
-        description: ""
+        description: "The price the product is sold for."
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0          
+          - dbt_utils.expression_is_true:
+              expression: "> cost"
+              where: "retail_price is not null"
+
 
       - name: department
-        description: ""
+        description: "Which department the product belongs to. Only Men or Women."
+        tests:
+          - not_null
+          - accepted_values:
+              name: "check_woman_or_man"
+              values:
+                - "Men"
+                - "Women"
+              warn_if: ">0"
+              error_if: ">2"
+              quote: true
 
-      - name: sku
-        description: ""
-
-      - name: distribution_center_id
-        description: ""
+      - name: brand
+        description: "The brand name of the product."

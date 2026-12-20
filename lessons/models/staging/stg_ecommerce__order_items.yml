@@ -13,16 +13,20 @@ models:
       - name: order_id
         description: ""
         tests:
-            - not_null
-            - relationships:
-                to: ref('stg_ecommerce__orders')
-                field: order_id
+          - not_null
+          - relationships:
+              to: ref('stg_ecommerce__orders')
+              field: order_id
 
       - name: user_id
         description: ""
 
       - name: product_id
         description: ""
+        tests:
+          - relationships:
+              to: ref('stg_ecommerce__products')
+              field: product_id
 
       - name: sale_price
         description: ""

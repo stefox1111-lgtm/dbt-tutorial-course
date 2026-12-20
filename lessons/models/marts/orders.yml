@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: orders
+    description: ""
+    columns:
+      - name: order_id
+        description: ""
+        data_tests:
+            - not_null
+            - unique
+            - relationships:
+                to: ref('stg_ecommerce__orders')
+                field: order_id
+                config:
+                    severity: error
+
+      - name: order_created_at
+        description: ""
+        tests:
+            - not_null
+
+      - name: order_shipped_at
+        description: ""
+
+      - name: order_delivered_at
+        description: ""
+
+      - name: order_returned_at
+        description: ""
+
+      - name: order_status
+        description: ""
+
+      - name: num_items_ordered
+        description: ""
+
+      - name: total_sale_price
+        description: ""
+        tests:
+            - not_null:
+                config:
+                    severity: warn
+
+      - name: total_product_cost
+        description: ""
+        tests:
+            - not_null:
+                config:
+                    severity: warn
+
+      - name: total_profit
+        description: ""
+        tests:
+            - not_null:
+                config:
+                    severity: warn
+
+      - name: total_discount
+        description: ""
+        tests:
+            - not_null:
+                config:
+                    severity: warn
+                    warn_if: ">0"
+                    error_if: ">300"

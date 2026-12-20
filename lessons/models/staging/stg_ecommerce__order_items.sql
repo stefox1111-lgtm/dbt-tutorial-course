@@ -12,7 +12,7 @@ SELECT
         product_id,
 
         -- Other columns
-        sale_price
+        sale_price AS item_sale_price
         
 -- Un-used columns
 /*  inventory_item_id,

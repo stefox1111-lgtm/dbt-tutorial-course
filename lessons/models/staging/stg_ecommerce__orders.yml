@@ -8,7 +8,9 @@ models:
         description: ""
         tests:
           - not_null
-          - unique
+          - relationships:
+              to: ref('stg_ecommerce__order_items')
+              field: order_id
 
       - name: user_id
         description: ""
@@ -34,6 +36,10 @@ models:
 
       - name: returned_at
         description: ""
+        tests:
+          - not_null:
+              name: returned_column_must_with_returned_at
+              where: "status = 'Returned'"
 
       - name: shipped_at
         description: ""
